@@ -5,7 +5,7 @@
 #include <thread>
 
 int main() {
-    using namespace cos;
+    using namespace changeos;
 
     MonitorEngine engine;
     assert(engine.initialize(""));

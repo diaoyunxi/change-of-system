@@ -4,7 +4,7 @@
 #include <iostream>
 
 int main() {
-    using namespace cos;
+    using namespace changeos;
 
     Event e;
     e.category = EventCategory::Filesystem;

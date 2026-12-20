@@ -1,6 +1,8 @@
 #include "core/monitor_engine.h"
 
 #include "config/config_store.h"
+
+#include <iostream>
 #include "monitor/filesystem/filesystem_monitor.h"
 #include "monitor/network/network_monitor.h"
 #include "monitor/process/process_monitor.h"
