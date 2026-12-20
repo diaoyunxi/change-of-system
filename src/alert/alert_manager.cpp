@@ -3,6 +3,7 @@
 #include "utils/logger.h"
 
 #include <algorithm>
+#include <iostream>
 #include <sstream>
 
 namespace changeos {
@@ -30,21 +31,21 @@ void AlertManager::add_rule(const AlertRule& rule) {
             r.compiled_source = std::make_shared<std::regex>(
                 r.source_pattern, std::regex::ECMAScript | std::regex::icase);
     } catch (const std::regex_error& e) {
-        COS_LOG_WARNING("Alert rule '" + r.name + "' source_pattern regex compile failed: " + e.what());
+        COS_LOG_WARN("Alert rule '" + r.name + "' source_pattern regex compile failed: " + e.what());
     }
     try {
         if (!r.target_pattern.empty())
             r.compiled_target = std::make_shared<std::regex>(
                 r.target_pattern, std::regex::ECMAScript | std::regex::icase);
     } catch (const std::regex_error& e) {
-        COS_LOG_WARNING("Alert rule '" + r.name + "' target_pattern regex compile failed: " + e.what());
+        COS_LOG_WARN("Alert rule '" + r.name + "' target_pattern regex compile failed: " + e.what());
     }
     try {
         if (!r.summary_pattern.empty())
             r.compiled_summary = std::make_shared<std::regex>(
                 r.summary_pattern, std::regex::ECMAScript | std::regex::icase);
     } catch (const std::regex_error& e) {
-        COS_LOG_WARNING("Alert rule '" + r.name + "' summary_pattern regex compile failed: " + e.what());
+        COS_LOG_WARN("Alert rule '" + r.name + "' summary_pattern regex compile failed: " + e.what());
     }
     // 移除同名的已有规则
     auto it = std::find_if(rules_.begin(), rules_.end(),

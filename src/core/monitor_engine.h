@@ -24,6 +24,12 @@
 
 namespace changeos {
 
+// 头文件里只用 ConfigStore&，前向声明即可；缺少声明时任何包含
+// monitor_engine.h 的翻译单元（含 diagnostic_runner / tail_watcher）都编译失败。
+namespace config {
+class ConfigStore;
+}
+
 namespace monitor {
 class FilesystemMonitor;
 class ProcessMonitor;
